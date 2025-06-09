@@ -38,15 +38,6 @@
 - ✅ **Uso de diferentes hooks de React**
 - ✅ **Uso de librerías y APIs externas**
 
-### 🎓 Objetivos de Aprendizaje
-```
-🧠 [COMPLETAR]
-- Dominar React y sus hooks
-- Aprender gestión de estado con Context API
-- Implementar autenticación JWT
-- Trabajo con APIs REST
-```
-
 ---
 
 ## 🛠️ Tecnologías Utilizadas
@@ -75,12 +66,9 @@
 ```
 
 ### 🗄️ **Base de Datos**
-```
-💾 [COMPLETAR]
-- MySQL/PostgreSQL/SQLite
-- MongoDB
-- Otra opción elegida
-```
+Se ha elegido MySQL como sistema de persistencia de datos debido a que la gestión de usuarios y equipos en Poke Learn requiere un modelo altamente relacional. MySQL ofrece consistencia, fiabilidad y una sintaxis sencilla, lo que lo convierte en la opción más adecuada para las necesidades de la aplicación.
+![database](https://github.com/user-attachments/assets/1567233f-d115-4ff6-868c-616229019dd0)
+
 
 ### 🔗 **APIs y Servicios**
 - **PokéAPI** - Datos oficiales de Pokémon
