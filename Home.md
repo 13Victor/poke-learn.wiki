@@ -31,12 +31,12 @@
 - ✅ **Realizar combates con reglas y valores oficiales de Pokémon**
 
 ### 🔧 Objetivos Técnicos
-```
-📝 [COMPLETAR CON TUS OBJETIVOS ESPECÍFICOS]
-- Objetivo técnico 1
-- Objetivo técnico 2
-- Objetivo técnico 3
-```
+- ✅ **Implementación de Firebase Authentication**
+- ✅ **Deploy de la aplicación web en Vercel, Railway y Render**
+- ✅ **Implementación de un frontend en React con un backend en Node JS**
+- ✅ **Creación de API propia para la comunicación con el frontend**
+- ✅ **Uso de diferentes hooks de React**
+- ✅ **Uso de librerías y APIs externas**
 
 ### 🎓 Objetivos de Aprendizaje
 ```
