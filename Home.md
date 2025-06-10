@@ -1,447 +1,370 @@
-# 🎮 PokéLearn - Wiki del Proyecto
+# PokéLearn - Proyecto Final de Ciclo DAW
 
-> **Proyecto Final de Ciclo - Desarrollo de Aplicaciones Web (DAW)**
+## Introducción
 
----
-
-## 📋 Introducción
-
-### 🎯 ¿Qué es PokéLearn?
+### Breve descripción del proyecto
 **PokéLearn** es una aplicación web interactiva diseñada para ayudar a los entrenadores Pokémon a crear, gestionar y optimizar sus equipos competitivos. La plataforma combina funcionalidades de creación de equipos como de combates Pokémon.
 
-### 👥 Público Objetivo
+### Público objetivo
 - **Jugadores casuales** que quieren mejorar sus equipos
 - **Jugadores inexpertos** que quieren probar la magia de los combates Pokémon
 - **Comunidad Pokémon** en general
 
-### 💡 Motivación
-- **Pasión:** Recordar las horas de diversión que viví durante mi infancia con este juego.
-- **Compartir:** Poder facilitar que mis familiares y personas cercanas puedan entender y disfrutar el juego conmigo.
-- **Habilidad:** Impulsar la creatividad y estrategia de la parte competitiva del juego.
+### Motivación para elegir el proyecto
+- **Pasión:** Recordar las horas de diversión que viví durante mi infancia con este juego
+- **Compartir:** Poder facilitar que mis familiares y personas cercanas puedan entender y disfrutar el juego conmigo
+- **Habilidad:** Impulsar la creatividad y estrategia de la parte competitiva del juego
 
----
+## Objetivos
 
-## 🎯 Objetivos
+### Objetivos Principales
+- Crear un sistema completo de gestión y creación de equipos Pokémon
+- Implementar autenticación segura de usuarios
+- Desarrollar interfaz intuitiva
+- Desarrollar Pokédex interactiva
+- Realizar combates con reglas y valores oficiales de Pokémon
 
-### 🏆 Objetivos Principales
-- ✅ **Crear un sistema completo de gestión y creación de equipos Pokémon**
-- ✅ **Implementar autenticación segura de usuarios**
-- ✅ **Desarrollar interfaz intuitiva**
-- ✅ **Desarrollar Pokédex interactiva**
-- ✅ **Realizar combates con reglas y valores oficiales de Pokémon**
+### Objetivos Técnicos
+- Implementación de Firebase Authentication
+- Deploy de la aplicación web en Vercel, Railway y Render
+- Implementación de un frontend en React con un backend en Node JS
+- Creación de API propia para la comunicación con el frontend
+- Uso de diferentes hooks de React
+- Uso de librerías y APIs externas
 
-### 🔧 Objetivos Técnicos
-- ✅ **Implementación de Firebase Authentication**
-- ✅ **Deploy de la aplicación web en Vercel, Railway y Render**
-- ✅ **Implementación de un frontend en React con un backend en Node JS**
-- ✅ **Creación de API propia para la comunicación con el frontend**
-- ✅ **Uso de diferentes hooks de React**
-- ✅ **Uso de librerías y APIs externas**
+## Tecnologías utilizadas
 
----
+### Front-end
+**Tecnologías:** React, CSS
 
-## 🛠️ Tecnologías Utilizadas
+**Razón de selección:** React permite crear una interfaz de usuario dinámica y eficiente mediante componentes reutilizables y una gestión óptima del estado. Su ecosistema robusto y la facilidad para manejar interacciones complejas lo convierte en la elección perfecta para una aplicación educativa interactiva como Poke Learn.
 
-### 🎨 **Frontend**
-| Tecnología | Versión | Propósito |
-|------------|---------|-----------|
-| **React** | `^18.x` | Framework principal de UI |
-| **React Router** | `^6.x` | Navegación y routing |
-| **CSS3** | - | Estilos y animaciones |
-| **React Icons** | `^4.x` | Iconografía |
+### Back-end
+**Tecnologías:** Node.js, Express.js
 
-**¿Por qué React?** 
-- Componentes reutilizables
-- Gestión eficiente del estado
-- Ecosistema robusto
-- Excelente para SPAs
+**Razón de selección:** Node.js ofrece un entorno de ejecución JavaScript del lado del servidor que permite usar el mismo lenguaje en frontend y backend, simplificando el desarrollo. Su arquitectura orientada a eventos y su gran ecosistema de paquetes npm lo hacen ideal para crear APIs REST eficientes y escalables.
 
-### ⚙️ **Backend**
+### Base de datos
+**Tecnologías:** MySQL
+
+**Razón de selección:** Se ha elegido MySQL como sistema de persistencia de datos debido a que la gestión de usuarios y equipos en Poke Learn requiere un modelo altamente relacional. MySQL ofrece consistencia, fiabilidad y una sintaxis sencilla, lo que lo convierte en la opción más adecuada para las necesidades de la aplicación.
+
+### Otras tecnologías
+- **Deploy:** Vercel, Railway, Render
+- **APIs:** PokéAPI (datos oficiales de Pokémon)
+- **Autenticación:** JWT & Firebase
+- **Control de versiones:** GitHub
+- **Editor:** VS Code
+- **Gestión de dependencias:** npm
+
+## Arquitectura de la aplicación
+
+### Estructura general
 ```
-🔧 [COMPLETAR SEGÚN TU IMPLEMENTACIÓN]
-- Node.js + Express
-- Python + Django/FastAPI
-- PHP + Laravel
-- Otro...
-```
+backend/
+├── config
+├── data
+├── database
+├── middlewares
+├── routes
+└── utils
 
-### 🗄️ **Base de Datos**
-Se ha elegido MySQL como sistema de persistencia de datos debido a que la gestión de usuarios y equipos en Poke Learn requiere un modelo altamente relacional. MySQL ofrece consistencia, fiabilidad y una sintaxis sencilla, lo que lo convierte en la opción más adecuada para las necesidades de la aplicación.
-![database](https://github.com/user-attachments/assets/1567233f-d115-4ff6-868c-616229019dd0)
-
-
-### 🔗 **APIs y Servicios**
-- **PokéAPI** - Datos oficiales de Pokémon
-- **JWT** - Autenticación segura
-
-### 🛠️ **Herramientas de Desarrollo**
-- **Git** - Control de versiones
-- **VS Code** - Editor principal
-- **npm** - Gestión de dependencias
-
----
-
-## 🏗️ Arquitectura de la Aplicación
-
-### 📐 Arquitectura General
-```
-🏛️ [COMPLETAR CON DIAGRAMA]
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │    Backend      │    │   Base de      │
-│   (React)       │◄──►│   (Node.js)     │◄──►│   Datos         │
-│                 │    │                 │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-                              │
-                              ▼
-                       ┌─────────────────┐
-                       │    PokéAPI      │
-                       │   (Externa)     │
-                       └─────────────────┘
+frontend/
+├── public
+└── src/
+    ├── components/
+    │   ├── Battle
+    │   ├── Common
+    │   ├── Pokedex
+    │   ├── TeamMaker
+    │   └── Teams
+    ├── contexts
+    ├── hooks
+    ├── services
+    ├── styles
+    └── utils
 ```
 
-### 🔄 Flujo de Datos
+### Flujo de datos
 - **Cliente** → Interacción del usuario
 - **Frontend** → Procesa UI y envía requests
 - **Backend** → Lógica de negocio y autenticación
 - **BD** → Persistencia de equipos y usuarios
 - **PokéAPI** → Datos de Pokémon
 
----
+## Diseño de la base de datos o sistema de persistencia
 
-## 🗂️ Diseño de la Base de Datos
+![database](https://github.com/user-attachments/assets/1567233f-d115-4ff6-868c-616229019dd0)
 
-### 📊 Diagrama ER
-```
-📈 [COMPLETAR CON TU DIAGRAMA ER]
-```
+### Descripción de tablas principales
 
-### 🏗️ Estructura de Tablas
-
-#### 👤 **Users**
+#### **user** - Gestión de usuarios
 ```sql
--- [COMPLETAR SEGÚN TU IMPLEMENTACIÓN]
-CREATE TABLE users (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    username VARCHAR(50) UNIQUE,
-    email VARCHAR(100) UNIQUE,
-    password_hash VARCHAR(255),
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP
+CREATE TABLE `user` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `user_name` VARCHAR(255) NOT NULL UNIQUE,
+    `email` VARCHAR(255) NOT NULL UNIQUE,
+    `password` VARCHAR(255) NOT NULL,
+    `profile_picture` VARCHAR(255) DEFAULT NULL,
+    `firebase_uid` VARCHAR(128) NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `last_login` DATETIME
 );
 ```
 
-#### 🦾 **Teams**
+#### **team** - Equipos de usuario
 ```sql
--- [COMPLETAR]
-CREATE TABLE teams (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    user_id INT,
-    name VARCHAR(100),
-    description TEXT,
-    is_favorite BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
+CREATE TABLE `team` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `name` VARCHAR(255) NOT NULL,
+    `user_id` INT UNSIGNED NOT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `is_favorite` BOOLEAN NOT NULL DEFAULT FALSE,
+    FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE
 );
 ```
 
-#### 🐾 **Team_Pokemon**
+#### **team_pokemon** - Pokémon en equipos
 ```sql
--- [COMPLETAR]
+CREATE TABLE `team_pokemon` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `team_id` INT UNSIGNED NOT NULL,
+    `pokemon_name` VARCHAR(255),
+    `pokemon_id` VARCHAR(255),
+    `image` VARCHAR(255) DEFAULT NULL,
+    `level` TINYINT UNSIGNED DEFAULT 100,
+    `nature` VARCHAR(50) DEFAULT 'Hardy',
+    `slot` TINYINT UNSIGNED NOT NULL,
+    FOREIGN KEY (`team_id`) REFERENCES `team`(`id`) ON DELETE CASCADE
+);
 ```
 
----
-
-## 🎨 Wireframes y Look & Feel
-
-### 📱 Wireframes Principales
-```
-🖼️ [AÑADIR IMÁGENES DE WIREFRAMES]
-- Pantalla de login
-- Dashboard principal
-- Creador de equipos
-- Lista de equipos
-```
-
-### 🎭 Guía Visual
-#### 🌈 Paleta de Colores
-```css
-:root {
-  --primary-blue: #3b82f6;
-  --secondary-purple: #8b5cf6;
-  --accent-yellow: #fbbf24;
-  --dark-bg: #1f2937;
-  --light-text: #f9fafb;
-}
+#### **pokemon_evs** - Effort Values
+```sql
+CREATE TABLE `pokemon_evs` (
+    `team_pokemon_id` INT UNSIGNED NOT NULL PRIMARY KEY,
+    `hp` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    `atk` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    `def` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    `spatk` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    `spdef` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    `speed` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    FOREIGN KEY (`team_pokemon_id`) REFERENCES `team_pokemon`(`id`) ON DELETE CASCADE
+);
 ```
 
-#### 📝 Tipografía
-- **Principal:** `System UI, -apple-system, sans-serif`
-- **Decorativa:** `[Completar si usas alguna específica]`
+#### **pokemon_ivs** - Individual Values
+```sql
+CREATE TABLE `pokemon_ivs` (
+    `team_pokemon_id` INT UNSIGNED NOT NULL PRIMARY KEY,
+    `hp` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    `atk` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    `def` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    `spatk` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    `spdef` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    `speed` TINYINT UNSIGNED NOT NULL DEFAULT 31,
+    FOREIGN KEY (`team_pokemon_id`) REFERENCES `team_pokemon`(`id`) ON DELETE CASCADE
+);
+```
 
-#### 🎨 Estilo Visual
-- **Diseño moderno** con esquinas redondeadas
-- **Gradientes sutiles** en botones y cards
-- **Iconos minimalistas** de React Icons
-- **Animaciones suaves** en transiciones
+### Relaciones entre tablas
+- **user** → **team**: Un usuario puede tener múltiples equipos (1:N)
+- **team** → **team_pokemon**: Un equipo puede tener hasta 6 Pokémon (1:N)
+- **team_pokemon** → **pokemon_evs/ivs/stats/moves/build**: Cada Pokémon tiene sus valores únicos (1:1)
 
----
+El diseño permite una gestión completa de equipos competitivos, almacenando todos los valores necesarios para el cálculo de estadísticas y combates.
 
-## 📁 Estructura del Proyecto
+## Wireframes y Look & Feel
+
+### Guía visual del diseño
+
+#### Tipografía
+- **Principal:** System UI, -apple-system, sans-serif
+- **Decorativa:** Rubik
+
+#### Estilo visual
+- **Colores dinámicos** basados en los tipos de Pokémon para crear variedad visual
+- **Diseño moderno** con interfaz limpia y funcional
+- **Elementos interactivos** que responden a la temática Pokémon
+- **Responsive design** adaptado a diferentes dispositivos
+
+## Estructura del proyecto
 
 ```
 poke-learn/
-├── 📂 frontend/
-│   ├── 📂 public/
-│   │   ├── 🖼️ favicon.ico
-│   │   └── 📄 index.html
-│   ├── 📂 src/
-│   │   ├── 📂 components/
-│   │   │   ├── 🔐 Auth/
-│   │   │   ├── 🦾 Teams/
-│   │   │   │   ├── 📄 Teams.jsx
-│   │   │   │   ├── 📄 TeamsGrid.jsx
-│   │   │   │   └── 📄 TeamAdditionalInfo.jsx
-│   │   │   └── 🎨 UI/
-│   │   ├── 📂 contexts/
-│   │   │   ├── 👤 AuthContext.js
-│   │   │   └── 🦾 TeamContext.js
-│   │   ├── 📂 services/
-│   │   │   └── 🔗 apiService.js
-│   │   ├── 📂 styles/
-│   │   └── 📄 App.jsx
-│   └── 📄 package.json
-├── 📂 backend/
-│   └── 🔧 [Estructura según tecnología elegida]
-└── 📄 README.md
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   └── index.html
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Auth/
+│   │   │   ├── Teams/
+│   │   │   │   ├── Teams.jsx
+│   │   │   │   ├── TeamsGrid.jsx
+│   │   │   │   └── TeamAdditionalInfo.jsx
+│   │   │   └── UI/
+│   │   ├── contexts/
+│   │   │   ├── AuthContext.js
+│   │   │   └── TeamContext.js
+│   │   ├── services/
+│   │   │   └── apiService.js
+│   │   ├── styles/
+│   │   └── App.jsx
+│   └── package.json
+├── backend/
+│   └── [Estructura del backend]
+└── README.md
 ```
 
-### 🔑 Archivos Clave
-- **`Teams.jsx`** - Componente principal de gestión de equipos
-- **`AuthContext.js`** - Manejo global de autenticación
-- **`TeamContext.js`** - Estado global de equipos
-- **`apiService.js`** - Comunicación con backend
+### Archivos clave
+- **Teams.jsx** - Componente principal de gestión de equipos
+- **AuthContext.js** - Manejo global de autenticación
+- **TeamContext.js** - Estado global de equipos
+- **apiService.js** - Comunicación con backend
 
----
+## Instrucciones de instalación y ejecución
 
-## ⚡ Instrucciones de Instalación y Ejecución
+### 1. Requisitos previos
+- Node.js >= 16.0.0
+- npm >= 8.0.0
+- MySQL Server
 
-### 📋 1. Requisitos Previos
+### 2. Instalación
 ```bash
-# Verificar versiones
-node --version  # >= 16.0.0
-npm --version   # >= 8.0.0
-```
+# Clonar el repositorio
+git clone [URL_DEL_REPOSITORIO]
+cd pokelearn
 
-### 📥 2. Instalación
-```bash
-# Clonar repositorio
-git clone [TU_REPOSITORIO_URL]
-cd poke-learn
-
-# Frontend
-cd frontend
+# Instalar dependencias del backend
+cd backend
 npm install
 
-# Backend
-cd ../backend
-# [COMPLETAR SEGÚN TU BACKEND]
+# Instalar dependencias del frontend
+cd ../frontend
+npm install
 ```
 
-### ⚙️ 3. Configuración
+### 3. Configuración
 ```bash
-# Variables de entorno
+# Backend - configurar variables de entorno
+cd backend
 cp .env.example .env
-# [COMPLETAR CON TUS VARIABLES]
+# Editar .env con tus configuraciones de BD y Firebase
+
+# Frontend - configurar variables de entorno
+cd ../frontend
+cp .env.example .env
+# Configurar URLs de API y Firebase
 ```
 
-### 🚀 4. Ejecución
+### 4. Ejecución
 ```bash
-# Frontend (Puerto 3000)
-cd frontend
+# Backend (Puerto 5000)
+cd backend
 npm start
 
-# Backend
-cd backend
-# [COMPLETAR]
+# Frontend (Puerto 5173)
+cd frontend
+npm run dev
 ```
 
----
+La aplicación estará disponible en:
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:5000
 
-## 📊 Metodología de Trabajo
+## Metodología de trabajo
 
-### 🔄 Metodología Utilizada
-```
-📋 [COMPLETAR]
-- SCRUM/Kanban/Waterfall
-- Sprints de X semanas
-- Reuniones diarias/semanales
-```
+### Metodología utilizada
+Se ha empleado la metodología **Kanban** para la gestión del proyecto, permitiendo un flujo de trabajo flexible y adaptativo ideal para desarrollo individual.
 
-### 👥 Reparto de Roles
-```
-🎭 [COMPLETAR SI ES TRABAJO EN EQUIPO]
-- Frontend Developer: [Nombre]
-- Backend Developer: [Nombre]
-- Database Designer: [Nombre]
-- UI/UX Designer: [Nombre]
-```
+### Herramientas de gestión
+- **Trello** - Organización de tareas y seguimiento del progreso
+- **GitHub** - Control de versiones y documentación del código
+- **Kanban Board** - Visualización del estado de las tareas (To Do, In Progress, Done)
 
-### 🛠️ Herramientas de Gestión
-- **GitHub Projects** - Gestión de issues y tasks
-- **GitHub** - Control de versiones
-- **Figma/Adobe XD** - Diseño UI/UX *(si aplica)*
+### Organización del trabajo
+El desarrollo se organizó en iteraciones cortas enfocadas en funcionalidades específicas, permitiendo validación continua y ajustes según las necesidades del proyecto.
 
----
+## Funcionalidades desarrolladas
 
-## ✨ Funcionalidades Desarrolladas
+### Módulo de Autenticación
+- Registro de usuarios
+- Login/Logout
+- Gestión de sesiones con JWT
+- Rutas protegidas
 
-### 🔐 **Módulo de Autenticación**
-- ✅ Registro de usuarios
-- ✅ Login/Logout
-- ✅ Gestión de sesiones con JWT
-- ✅ Rutas protegidas
+### Módulo de Gestión de Equipos
+- Crear nuevos equipos
+- Editar equipos existentes
+- Eliminar equipos
+- Marcar equipos como favoritos
+- Visualización detallada de equipos
 
-### 🦾 **Módulo de Gestión de Equipos**
-- ✅ Crear nuevos equipos
-- ✅ Editar equipos existentes
-- ✅ Eliminar equipos
-- ✅ Marcar equipos como favoritos
-- ✅ Visualización detallada de equipos
+### Módulo de Pokémon
+- Búsqueda de Pokémon
+- Visualización de estadísticas
+- Información de tipos y habilidades
+- Integración con PokéAPI
 
-### 🐾 **Módulo de Pokémon**
-- ✅ Búsqueda de Pokémon
-- ✅ Visualización de estadísticas
-- ✅ Información de tipos y habilidades
-- ✅ Integración con PokéAPI
+## Pruebas y validaciones
 
-### 👤 **Módulo de Usuario**
-```
-🔧 [COMPLETAR SEGÚN IMPLEMENTACIÓN]
-- Perfil de usuario
-- Configuraciones
-- Estadísticas personales
-```
+### Validaciones realizadas
+- **Pruebas manuales** de todas las funcionalidades implementadas
+- **Navegación completa** entre todas las rutas de la aplicación
+- **Responsive design** verificado en diferentes dispositivos
+- **Funcionalidades CRUD** de equipos y Pokémon
+- **Integración con APIs externas** (PokéAPI, Firebase)
+- **Manejo de errores** y casos límite
 
----
+### Herramientas utilizadas
+- **Navegadores web** para pruebas de compatibilidad
+- **DevTools** para debugging y optimización
+- **Postman** para testing de endpoints de API
+- **Pruebas manuales** extensivas de la interfaz de usuario
 
-## 🧪 Pruebas y Validaciones
+## Problemas encontrados y soluciones aplicadas
 
-### ✅ Tests Implementados
-```
-🔬 [COMPLETAR]
-- Tests unitarios con Jest
-- Tests de integración
-- Tests E2E con Cypress
-```
+### Problema 1: Información descentralizada
+**Descripción:** La información sobre mecánicas de Pokémon estaba dispersa en múltiples fuentes
+**Solución aplicada:** Investigación más profunda y dedicación de más horas a la búsqueda de recursos confiables
 
-### 🔍 Validaciones Manuales
-- ✅ Navegación entre rutas
-- ✅ Responsive design
-- ✅ Funcionalidades CRUD
-- ✅ Manejo de errores
+### Problema 2: Necesidad de parsear repetidamente la información
+**Descripción:** Los datos de diferentes APIs requerían transformaciones constantes
+**Solución aplicada:** Mayor esfuerzo en la estandarización de datos y creación de funciones de utilidad
 
-### 🛠️ Herramientas Utilizadas
-```
-🔧 [COMPLETAR]
-- Jest para testing
-- React Testing Library
-- Postman para APIs
-- Chrome DevTools
-```
+### Problema 3: Ausencia de medidas de seguridad en el backend
+**Descripción:** Las rutas del backend no tenían protección contra accesos no autorizados
+**Solución aplicada:** Implementación de JWT (JSON Web Tokens) para autenticación y autorización de peticiones
 
----
+### Problema 4: Errores al utilizar ciertos Pokémon durante las batallas
+**Descripción:** Algunos Pokémon causaban errores en el sistema de combate
+**Solución aplicada:** Actualización a una versión más reciente de la librería pokemon-showdown
 
-## 🚨 Problemas Encontrados y Soluciones
+## Conclusiones y mejoras futuras
 
-### 🔧 **Problema 1: Estado Asíncrono en React**
-```
-❌ Problema: Updates de estado no reflejados inmediatamente
-✅ Solución: Uso correcto de useEffect y dependencies array
-```
+### Mejoras futuras identificadas
+- Batalla entre equipos - Sistema de combate
+- Estadísticas avanzadas - Análisis de equipos
+- Modo multijugador - Compartir equipos
+- App móvil - React Native
+- Temas personalizables - Dark/Light mode
+- Filtros avanzados - Búsqueda por criterios
+- Guías estratégicas - Contenido educativo
 
-### 🔧 **Problema 2: Gestión de Estado Global**
-```
-❌ Problema: Prop drilling excesivo
-✅ Solución: Implementación de Context API
-```
+## Bibliografía y recursos
 
-### 🔧 **Problema 3: [Tu Problema Específico]**
-```
-❌ Problema: [Descripción]
-✅ Solución: [Tu solución]
-```
-
----
-
-## 🎯 Conclusiones y Mejoras Futuras
-
-### 📈 Objetivos Alcanzados
-```
-✅ [COMPLETAR]
-- Sistema funcional de gestión de equipos
-- Interfaz responsive y moderna
-- Autenticación segura implementada
-```
-
-### 🚀 Mejoras Futuras
-- 🔮 **Batalla entre equipos** - Sistema de combate
-- 📊 **Estadísticas avanzadas** - Análisis de equipos
-- 🌐 **Modo multijugador** - Compartir equipos
-- 📱 **App móvil** - React Native
-- 🎨 **Temas personalizables** - Dark/Light mode
-- 🔍 **Filtros avanzados** - Búsqueda por criterios
-- 📚 **Guías estratégicas** - Contenido educativo
-
-### 🎓 Aprendizajes Clave
-```
-🧠 [COMPLETAR]
-- Dominio de React hooks
-- Arquitectura de aplicaciones web
-- Gestión de estado complejo
-- Integración con APIs externas
-```
-
----
-
-## 📚 Bibliografía y Recursos
-
-### 📖 Documentación Oficial
+### Documentación oficial
 - [React Documentation](https://react.dev/)
 - [React Router](https://reactrouter.com/)
 - [PokéAPI Documentation](https://pokeapi.co/docs/v2)
 
-### 🎓 Tutoriales y Guías
-```
-📝 [COMPLETAR CON TUS RECURSOS]
-- Tutorial específico que seguiste
-- Curso online realizado
-- Video tutoriales consultados
-```
+### APIs y librerías específicas
+- [PokéAPI](https://pokeapi.co/) - API principal para datos de Pokémon
+- [Pokemon Showdown](https://github.com/smogon/pokemon-showdown) - Motor de combate Pokémon
+- [Tippy.js](https://atomiks.github.io/tippyjs/) - Tooltips y popovers interactivos
 
-### 🛠️ Herramientas y Recursos
+### Herramientas y recursos
 - [React Icons](https://react-icons.github.io/react-icons/)
 - [CSS-Tricks](https://css-tricks.com/)
 - [MDN Web Docs](https://developer.mozilla.org/)
-
-### 🎨 Diseño y UI/UX
-```
-🎨 [COMPLETAR]
-- Dribbble/Behance para inspiración
-- Figma/Adobe XD para diseño
-- Paletas de colores utilizadas
-```
-
----
-
-<div align="center">
-
-### 🎮 **¡Gracias por explorar PokéLearn!**
-
-*"Gotta catch 'em all... and organize them perfectly!"*
-
----
-
-**Proyecto Final DAW 2024-2025**  
-*Desarrollado con ❤️ y mucho ☕*
-
-</div>
